@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather Now</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Network banner -->
+  <div id="network-banner" class="network-banner hidden">
+    No network connection. Please check your internet.
+  </div>
+
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon"></div>
+        <span>Weather Now</span>
+      </div>
+      <div class="units-wrapper">
+        <button id="units-btn" class="units-btn">
+          Units <span class="chevron">▾</span>
+        </button>
+        <div id="units-menu" class="dropdown hidden">
+          <div class="dropdown-section">
+            <div class="dropdown-title">Switch units</div>
+          </div>
+          <div class="dropdown-section">
+            <div class="dropdown-subtitle">Temperature</div>
+            <button class="dropdown-item active" data-temp="c">Celsius (°C)</button>
+            <button class="dropdown-item" data-temp="f">Fahrenheit (°F)</button>
+          </div>
+          <div class="dropdown-section">
+            <div class="dropdown-subtitle">Wind Speed</div>
+            <button class="dropdown-item active" data-wind="kmh">km/h</button>
+            <button class="dropdown-item" data-wind="mph">mph</button>
+          </div>
+          <div class="dropdown-section">
+            <div class="dropdown-subtitle">Precipitation</div>
+            <button class="dropdown-item active" data-precip="mm">Millimeters (mm)</button>
+            <button class="dropdown-item" data-precip="inch">Inches (in)</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>How’s the sky looking today?</h1>
+
+        <div class="search-row">
+          <div class="search-box">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search for a place..."
+              autocomplete="off"
+            />
+            <div id="search-suggestions" class="suggestions hidden"></div>
+          </div>
+          <button id="search-btn" class="primary-btn">Search</button>
+        </div>
+
+        <div id="status-message" class="status-message hidden"></div>
+
+        <div class="layout">
+          <!-- Left big card -->
+          <section class="current-card glass">
+            <div class="current-header">
+              <div>
+                <h2 id="location-name">Berlin, Germany</h2>
+                <p id="date-text">Loading date…</p>
+              </div>
+              <div class="weather-icon-main" id="current-icon">☀</div>
+            </div>
+            <div class="current-temp">
+              <span id="main-temp">20</span><span class="degree-symbol">°</span>
+            </div>
+            <p class="current-desc" id="current-desc">Clear sky</p>
+            <div class="current-stats">
+              <div class="stat-card glass-sub">
+                <span>Feels Like</span>
+                <strong id="feels-like">18°</strong>
+              </div>
+              <div class="stat-card glass-sub">
+                <span>Humidity</span>
+                <strong id="humidity">46%</strong>
+              </div>
+              <div class="stat-card glass-sub">
+                <span>Wind</span>
+                <strong id="wind">14 km/h</strong>
+              </div>
+              <div class="stat-card glass-sub">
+                <span>Precipitation</span>
+                <strong id="precipitation">0 mm</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right column -->
+          <section class="side-column">
+            <div class="glass side-card">
+              <div class="side-header">
+                <h3>Hourly forecast</h3>
+                <span id="hourly-city" class="side-sub"></span>
+              </div>
+              <div class="hourly-list" id="hourly-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Daily forecast row -->
+        <section class="daily-row" id="daily-row"></section>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
